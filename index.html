@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays Tutorial - For High School Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        .example-box {
+            background-color: white;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .code {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .output {
+            background-color: #e8f8f5;
+            border-left: 4px solid #27ae60;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .syntax {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .note {
+            background-color: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Arrays Tutorial</h1>
+    <p style="text-align: center; color: #7f8c8d;">A Complete Guide for High School Students</p>
+
+    <h2>1. What are Arrays?</h2>
+    <div class="example-box">
+        <p>An <strong>array</strong> is a special variable that can store multiple values in a single container. Think of it like a list or a row of boxes where each box can hold a value.</p>
+        
+        <p><strong>Why use arrays?</strong></p>
+        <ul>
+            <li>Store multiple related items together</li>
+            <li>Organize data efficiently</li>
+            <li>Perform operations on groups of data</li>
+        </ul>
+
+        <p><strong>Example:</strong> Instead of creating separate variables for each student's name:</p>
+        <div class="code">let student1 = "John";
+let student2 = "Sarah";
+let student3 = "Mike";</div>
+
+        <p>You can use an array:</p>
+        <div class="code">let students = ["John", "Sarah", "Mike"];</div>
+    </div>
+
+    <h2>2. Declaring an Empty Array</h2>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">let arrayName = [];</div>
+        
+        <p>There are two ways to create an empty array:</p>
+        
+        <h3>Method 1: Using square brackets (recommended)</h3>
+        <div class="code">let fruits = [];</div>
+        
+        <h3>Method 2: Using the Array constructor</h3>
+        <div class="code">let fruits = new Array();</div>
+
+        <div class="note">
+            <strong>Note:</strong> Method 1 (square brackets) is more commonly used and easier to read.
+        </div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let emptyArray = []; alert('Empty array created: ' + JSON.stringify(emptyArray));">Create Empty Array</button>
+        <div id="output1" class="output">Click the button to create an empty array!</div>
+    </div>
+
+    <h2>3. Declaring a Predefined Array</h2>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">let arrayName = [value1, value2, value3, ...];</div>
+        
+        <p>You can initialize an array with values right when you create it:</p>
+        
+        <h3>Example 1: Array of strings</h3>
+        <div class="code">let colors = ["red", "green", "blue"];</div>
+        
+        <h3>Example 2: Array of numbers</h3>
+        <div class="code">let scores = [85, 92, 78, 95];</div>
+        
+        <h3>Example 3: Array of mixed types</h3>
+        <div class="code">let mixedArray = ["Alice", 25, true, 3.14];</div>
+
+        <div class="note">
+            <strong>Note:</strong> Arrays in JavaScript can hold different data types in the same array.
+        </div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let colors = ['red', 'green', 'blue']; document.getElementById('output2').innerText = 'Colors array: ' + colors.join(', ');">Create Colors Array</button>
+        <div id="output2" class="output">Click the button to create a predefined array!</div>
+    </div>
+
+    <h2>4. Assigning Values to an Array</h2>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName[index] = value;</div>
+        
+        <p>Arrays use <strong>zero-based indexing</strong>, meaning the first element is at index 0.</p>
+        
+        <div class="code">let fruits = [];
+fruits[0] = "Apple";
+fruits[1] = "Banana";
+fruits[2] = "Orange";</div>
+
+        <h3>Index Positions:</h3>
+        <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+            <tr style="background-color: #3498db; color: white;">
+                <th style="border: 1px solid #ddd; padding: 8px;">Index</th>
+                <th style="border: 1px solid #ddd; padding: 8px;">0</th>
+                <th style="border: 1px solid #ddd; padding: 8px;">1</th>
+                <th style="border: 1px solid #ddd; padding: 8px;">2</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">Value</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Apple</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Banana</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Orange</td>
+            </tr>
+        </table>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let nums = []; nums[0] = 10; nums[1] = 20; nums[2] = 30; document.getElementById('output3').innerText = 'Array values: [' + nums.join(', ') + ']';">Assign Values</button>
+        <div id="output3" class="output">Click the button to assign values to an array!</div>
+    </div>
+
+    <h2>5. Array Methods</h2>
+    <p>Arrays have built-in methods (functions) that help you manipulate data easily.</p>
+
+    <h3>5.1 push() - Add to End</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.push(value);</div>
+        
+        <p>The <strong>push()</strong> method adds one or more elements to the <strong>end</strong> of an array.</p>
+        
+        <div class="code">let animals = ["dog", "cat"];
+animals.push("bird");
+// Result: ["dog", "cat", "bird"]</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = ['apple', 'banana']; arr.push('cherry'); document.getElementById('output4').innerText = 'After push(): [' + arr.join(', ') + ']';">Try push()</button>
+        <div id="output4" class="output">Original: ["apple", "banana"]</div>
+    </div>
+
+    <h3>5.2 pop() - Remove from End</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.pop();</div>
+        
+        <p>The <strong>pop()</strong> method removes the <strong>last</strong> element from an array and returns it.</p>
+        
+        <div class="code">let numbers = [1, 2, 3, 4];
+let removed = numbers.pop();
+// removed = 4
+// numbers = [1, 2, 3]</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = [10, 20, 30]; let removed = arr.pop(); document.getElementById('output5').innerText = 'Removed: ' + removed + ', Remaining: [' + arr.join(', ') + ']';">Try pop()</button>
+        <div id="output5" class="output">Original: [10, 20, 30]</div>
+    </div>
+
+    <h3>5.3 unshift() - Add to Beginning</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.unshift(value);</div>
+        
+        <p>The <strong>unshift()</strong> method adds one or more elements to the <strong>beginning</strong> of an array.</p>
+        
+        <div class="code">let colors = ["green", "blue"];
+colors.unshift("red");
+// Result: ["red", "green", "blue"]</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = ['banana', 'cherry']; arr.unshift('apple'); document.getElementById('output6').innerText = 'After unshift(): [' + arr.join(', ') + ']';">Try unshift()</button>
+        <div id="output6" class="output">Original: ["banana", "cherry"]</div>
+    </div>
+
+    <h3>5.4 shift() - Remove from Beginning</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.shift();</div>
+        
+        <p>The <strong>shift()</strong> method removes the <strong>first</strong> element from an array and returns it.</p>
+        
+        <div class="code">let fruits = ["apple", "banana", "orange"];
+let removed = fruits.shift();
+// removed = "apple"
+// fruits = ["banana", "orange"]</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = [5, 10, 15]; let removed = arr.shift(); document.getElementById('output7').innerText = 'Removed: ' + removed + ', Remaining: [' + arr.join(', ') + ']';">Try shift()</button>
+        <div id="output7" class="output">Original: [5, 10, 15]</div>
+    </div>
+
+    <h3>5.5 splice() - Add/Remove at Any Position</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.splice(startIndex, deleteCount, item1, item2, ...);</div>
+        
+        <p>The <strong>splice()</strong> method can add or remove elements at any position in an array.</p>
+        
+        <h4>Parameters:</h4>
+        <ul>
+            <li><strong>startIndex:</strong> Where to start changing the array</li>
+            <li><strong>deleteCount:</strong> How many elements to remove</li>
+            <li><strong>item1, item2, ...:</strong> Elements to add (optional)</li>
+        </ul>
+
+        <h4>Example 1: Remove elements</h4>
+        <div class="code">let numbers = [1, 2, 3, 4, 5];
+numbers.splice(2, 2);
+// Removes 2 elements starting at index 2
+// Result: [1, 2, 5]</div>
+
+        <h4>Example 2: Add elements</h4>
+        <div class="code">let letters = ["a", "b", "e"];
+letters.splice(2, 0, "c", "d");
+// Adds "c" and "d" at index 2, removes 0 elements
+// Result: ["a", "b", "c", "d", "e"]</div>
+
+        <h4>Example 3: Replace elements</h4>
+        <div class="code">let colors = ["red", "yellow", "blue"];
+colors.splice(1, 1, "green");
+// Removes 1 element at index 1 and adds "green"
+// Result: ["red", "green", "blue"]</div>
+
+        <h3>Interactive Examples:</h3>
+        <button onclick="let arr = [1, 2, 3, 4, 5]; arr.splice(2, 2); document.getElementById('output8').innerText = 'After splice(2, 2): [' + arr.join(', ') + ']';">Remove Elements</button>
+        <button onclick="let arr = ['a', 'b', 'e']; arr.splice(2, 0, 'c', 'd'); document.getElementById('output8').innerText = 'After splice(2, 0, c, d): [' + arr.join(', ') + ']';">Add Elements</button>
+        <div id="output8" class="output">Click a button to see splice() in action!</div>
+    </div>
+
+    <h2>6. Array Length</h2>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.length</div>
+        
+        <p>The <strong>length</strong> property returns the number of elements in an array.</p>
+        
+        <div class="code">let fruits = ["apple", "banana", "orange"];
+console.log(fruits.length);  // Output: 3</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = ['red', 'green', 'blue', 'yellow']; document.getElementById('output9').innerText = 'Array: [' + arr.join(', ') + '], Length: ' + arr.length;">Check Length</button>
+        <div id="output9" class="output">Click the button to check array length!</div>
+    </div>
+
+    <h2>7. Array Traversing (Looping Through Arrays)</h2>
+    <p>Traversing means going through each element in an array one by one.</p>
+
+    <h3>7.1 Classic for Loop</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">for (let i = 0; i < arrayName.length; i++) {
+    // access element using arrayName[i]
+}</div>
+        
+        <p>The classic for loop uses an index variable (usually <code>i</code>) to access each element.</p>
+        
+        <div class="code">let numbers = [10, 20, 30, 40];
+
+for (let i = 0; i < numbers.length; i++) {
+    console.log("Index " + i + ": " + numbers[i]);
+}
+
+// Output:
+// Index 0: 10
+// Index 1: 20
+// Index 2: 30
+// Index 3: 40</div>
+
+        <div class="note">
+            <strong>Why use this?</strong> When you need to know the index position of each element.
+        </div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = [5, 10, 15]; let result = ''; for (let i = 0; i < arr.length; i++) { result += 'Index ' + i + ': ' + arr[i] + '\n'; } document.getElementById('output10').innerText = result;">Run for Loop</button>
+        <div id="output10" class="output">Click the button to run a for loop!</div>
+    </div>
+
+    <h3>7.2 for...of Loop</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">for (let element of arrayName) {
+    // use element directly
+}</div>
+        
+        <p>The <strong>for...of</strong> loop gives you each element directly without using an index.</p>
+        
+        <div class="code">let fruits = ["apple", "banana", "orange"];
+
+for (let fruit of fruits) {
+    console.log(fruit);
+}
+
+// Output:
+// apple
+// banana
+// orange</div>
+
+        <div class="note">
+            <strong>Why use this?</strong> When you only need the values and don't care about the index.
+        </div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = ['dog', 'cat', 'bird']; let result = ''; for (let animal of arr) { result += animal + '\n'; } document.getElementById('output11').innerText = result;">Run for...of Loop</button>
+        <div id="output11" class="output">Click the button to run a for...of loop!</div>
+    </div>
+
+    <h3>7.3 forEach() Method</h3>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.forEach(function(element, index, array) {
+    // use element, index, or array
+});</div>
+        
+        <p>The <strong>forEach()</strong> method executes a function for each element in the array.</p>
+        
+        <h4>Parameters:</h4>
+        <ul>
+            <li><strong>element:</strong> The current element being processed</li>
+            <li><strong>index:</strong> The index of the current element (optional)</li>
+            <li><strong>array:</strong> The array itself (optional)</li>
+        </ul>
+
+        <h4>Example 1: Using only element</h4>
+        <div class="code">let scores = [85, 90, 78];
+
+scores.forEach(function(score) {
+    console.log("Score: " + score);
+});
+
+// Output:
+// Score: 85
+// Score: 90
+// Score: 78</div>
+
+        <h4>Example 2: Using element and index</h4>
+        <div class="code">let colors = ["red", "green", "blue"];
+
+colors.forEach(function(color, index) {
+    console.log("Color at index " + index + ": " + color);
+});
+
+// Output:
+// Color at index 0: red
+// Color at index 1: green
+// Color at index 2: blue</div>
+
+        <div class="note">
+            <strong>Why use this?</strong> Clean and modern way to loop through arrays, especially when you need to perform an operation on each element.
+        </div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = [100, 200, 300]; let result = ''; arr.forEach(function(num, idx) { result += 'Index ' + idx + ': ' + num + '\n'; }); document.getElementById('output12').innerText = result;">Run forEach()</button>
+        <div id="output12" class="output">Click the button to run forEach()!</div>
+    </div>
+
+    <h2>8. Passing Arrays to Functions</h2>
+    <div class="example-box">
+        <p>You can pass entire arrays as arguments to functions.</p>
+        
+        <h3>Syntax:</h3>
+        <div class="syntax">function functionName(arrayParameter) {
+    // use arrayParameter
+}
+
+functionName(myArray);</div>
+
+        <h3>Example 1: Calculate sum of array</h3>
+        <div class="code">function calculateSum(numbers) {
+    let sum = 0;
+    for (let i = 0; i < numbers.length; i++) {
+        sum += numbers[i];
+    }
+    return sum;
+}
+
+let scores = [85, 90, 78, 92];
+let total = calculateSum(scores);
+console.log("Total: " + total);  // Output: Total: 345</div>
+
+        <h3>Example 2: Find maximum value</h3>
+        <div class="code">function findMax(numbers) {
+    let max = numbers[0];
+    for (let num of numbers) {
+        if (num > max) {
+            max = num;
+        }
+    }
+    return max;
+}
+
+let values = [12, 45, 23, 67, 34];
+let maximum = findMax(values);
+console.log("Maximum: " + maximum);  // Output: Maximum: 67</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="function getSum(arr) { let sum = 0; for (let n of arr) sum += n; return sum; } let nums = [10, 20, 30]; document.getElementById('output13').innerText = 'Array: [' + nums.join(', ') + '], Sum: ' + getSum(nums);">Calculate Sum</button>
+        <div id="output13" class="output">Click the button to pass array to function!</div>
+    </div>
+
+    <h2>9. sort() Method</h2>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.sort();</div>
+        
+        <p>The <strong>sort()</strong> method sorts the elements of an array in place.</p>
+
+        <h3>Sorting Strings</h3>
+        <div class="code">let fruits = ["banana", "apple", "orange", "mango"];
+fruits.sort();
+console.log(fruits);
+// Output: ["apple", "banana", "mango", "orange"]</div>
+
+        <div class="note">
+            <strong>Important:</strong> By default, sort() converts elements to strings and sorts them alphabetically.
+        </div>
+
+        <h3>Sorting Numbers (INCORRECT way)</h3>
+        <div class="code">let numbers = [10, 5, 40, 25, 1000];
+numbers.sort();
+console.log(numbers);
+// Output: [10, 1000, 25, 40, 5]  ❌ WRONG!</div>
+
+        <p>This happens because sort() treats numbers as strings: "10" comes before "5" alphabetically.</p>
+
+        <h3>Sorting Numbers (CORRECT way with compare function)</h3>
+        <div class="code">let numbers = [10, 5, 40, 25, 1000];
+numbers.sort(function(a, b) {
+    return a - b;
+});
+console.log(numbers);
+// Output: [5, 10, 25, 40, 1000]  ✓ CORRECT!</div>
+
+        <h3>Interactive Examples:</h3>
+        <button onclick="let arr = ['banana', 'apple', 'orange']; arr.sort(); document.getElementById('output14').innerText = 'Sorted strings: [' + arr.join(', ') + ']';">Sort Strings</button>
+        <button onclick="let arr = [10, 5, 40, 25]; arr.sort(function(a,b){return a-b;}); document.getElementById('output14').innerText = 'Sorted numbers: [' + arr.join(', ') + ']';">Sort Numbers</button>
+        <div id="output14" class="output">Click a button to see sorting in action!</div>
+    </div>
+
+    <h2>10. Reverse Sorting</h2>
+    <div class="example-box">
+        <h3>Reverse Sorting Strings</h3>
+        <div class="code">let fruits = ["apple", "banana", "mango", "orange"];
+fruits.sort().reverse();
+console.log(fruits);
+// Output: ["orange", "mango", "banana", "apple"]</div>
+
+        <h3>Reverse Sorting Numbers</h3>
+        <div class="code">let numbers = [10, 5, 40, 25, 1000];
+numbers.sort(function(a, b) {
+    return b - a;  // Notice: b - a (descending)
+});
+console.log(numbers);
+// Output: [1000, 40, 25, 10, 5]</div>
+
+        <h3>Interactive Examples:</h3>
+        <button onclick="let arr = ['apple', 'banana', 'cherry']; arr.sort().reverse(); document.getElementById('output15').innerText = 'Reverse sorted strings: [' + arr.join(', ') + ']';">Reverse Sort Strings</button>
+        <button onclick="let arr = [5, 15, 3, 25, 10]; arr.sort(function(a,b){return b-a;}); document.getElementById('output15').innerText = 'Reverse sorted numbers: [' + arr.join(', ') + ']';">Reverse Sort Numbers</button>
+        <div id="output15" class="output">Click a button to see reverse sorting!</div>
+    </div>
+
+    <h2>11. Understanding the Compare Function</h2>
+    <div class="example-box">
+        <p>The compare function is used with <code>sort()</code> to define custom sorting logic.</p>
+
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.sort(function(a, b) {
+    return comparison;
+});</div>
+
+        <h3>How it works:</h3>
+        <ul>
+            <li>The function takes two elements: <strong>a</strong> and <strong>b</strong></li>
+            <li>If it returns a <strong>negative number</strong>, <code>a</code> comes before <code>b</code></li>
+            <li>If it returns a <strong>positive number</strong>, <code>b</code> comes before <code>a</code></li>
+            <li>If it returns <strong>0</strong>, order stays the same</li>
+        </ul>
+
+        <h3>For Ascending Order (small to large):</h3>
+        <div class="code">numbers.sort(function(a, b) {
+    return a - b;  // If a > b, returns positive, so b comes first
+});</div>
+
+        <h3>For Descending Order (large to small):</h3>
+        <div class="code">numbers.sort(function(a, b) {
+    return b - a;  // If b > a, returns positive, so a comes first
+});</div>
+
+        <h3>Example with explanation:</h3>
+        <div class="code">let numbers = [5, 2, 8, 1];
+
+numbers.sort(function(a, b) {
+    console.log("Comparing " + a + " and " + b);
+    return a - b;
+});
+
+// The function compares pairs:
+// Comparing 2 and 5 → 2-5 = -3 (negative, 2 before 5)
+// Comparing 8 and 2 → 8-2 = 6 (positive, 2 before 8)
+// Comparing 1 and 2 → 1-2 = -1 (negative, 1 before 2)
+// Result: [1, 2, 5, 8]</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = [30, 10, 50, 20]; arr.sort(function(a,b){return a-b;}); document.getElementById('output16').innerText = 'Ascending: [' + arr.join(', ') + ']';">Ascending Sort</button>
+        <button onclick="let arr = [30, 10, 50, 20]; arr.sort(function(a,b){return b-a;}); document.getElementById('output16').innerText = 'Descending: [' + arr.join(', ') + ']';">Descending Sort</button>
+        <div id="output16" class="output">Click a button to see compare function in action!</div>
+    </div>
+
+    <h2>12. indexOf() Method</h2>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.indexOf(searchElement);</div>
+        
+        <p>The <strong>indexOf()</strong> method returns the <strong>first index</strong> where the element is found, or <strong>-1</strong> if not found.</p>
+        
+        <div class="code">let fruits = ["apple", "banana", "orange", "banana"];
+
+console.log(fruits.indexOf("banana"));  // Output: 1
+console.log(fruits.indexOf("grape"));   // Output: -1</div>
+
+        <h3>Example: Check if element exists</h3>
+        <div class="code">let numbers = [10, 20, 30, 40];
+
+if (numbers.indexOf(30) !== -1) {
+    console.log("30 is in the array!");
+} else {
+    console.log("30 is not in the array!");
+}</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = ['cat', 'dog', 'bird', 'dog']; let idx = arr.indexOf('dog'); document.getElementById('output17').innerText = 'Array: [' + arr.join(', ') + '], indexOf(dog): ' + idx;">Find indexOf(dog)</button>
+        <button onclick="let arr = ['cat', 'dog', 'bird']; let idx = arr.indexOf('fish'); document.getElementById('output17').innerText = 'Array: [' + arr.join(', ') + '], indexOf(fish): ' + idx;">Find indexOf(fish)</button>
+        <div id="output17" class="output">Click a button to find index!</div>
+    </div>
+
+    <h2>13. lastIndexOf() Method</h2>
+    <div class="example-box">
+        <h3>Syntax:</h3>
+        <div class="syntax">arrayName.lastIndexOf(searchElement);</div>
+        
+        <p>The <strong>lastIndexOf()</strong> method returns the <strong>last index</strong> where the element is found, or <strong>-1</strong> if not found.</p>
+        
+        <div class="code">let fruits = ["apple", "banana", "orange", "banana"];
+
+console.log(fruits.lastIndexOf("banana"));  // Output: 3
+console.log(fruits.lastIndexOf("apple"));   // Output: 0
+console.log(fruits.lastIndexOf("grape"));   // Output: -1</div>
+
+        <h3>Difference between indexOf() and lastIndexOf():</h3>
+        <div class="code">let numbers = [5, 10, 15, 10, 20];
+
+console.log(numbers.indexOf(10));      // Output: 1 (first occurrence)
+console.log(numbers.lastIndexOf(10));  // Output: 3 (last occurrence)</div>
+
+        <h3>Interactive Example:</h3>
+        <button onclick="let arr = [1, 2, 3, 2, 5]; document.getElementById('output18').innerText = 'Array: [' + arr.join(', ') + '], indexOf(2): ' + arr.indexOf(2) + ', lastIndexOf(2): ' + arr.lastIndexOf(2);">Compare indexOf vs lastIndexOf</button>
+        <div id="output18" class="output">Click the button to compare!</div>
+    </div>
+
+    <h2>Summary</h2>
+    <div class="example-box">
+        <h3>Quick Reference Table</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="background-color: #3498db; color: white;">
+                <th style="border: 1px solid #ddd; padding: 10px;">Method/Concept</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">Purpose</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">Example</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">push()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Add to end</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.push(5)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">pop()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Remove from end</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.pop()</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">unshift()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Add to beginning</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.unshift(1)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">shift()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Remove from beginning</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.shift()</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">splice()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Add/remove at position</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.splice(2, 1)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">length</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Get array size</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.length</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">for loop</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Loop with index</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">for (let i=0; i<arr.length; i++)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">for...of</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Loop through values</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">for (let val of arr)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">forEach()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Execute function on each</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.forEach(fn)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">sort()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Sort elements</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.sort((a,b)=>a-b)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">indexOf()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Find first occurrence</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.indexOf(5)</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">lastIndexOf()</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">Find last occurrence</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">arr.lastIndexOf(5)</td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="background-color: #d4edda; border: 2px solid #28a745; border-radius: 5px; padding: 20px; margin-top: 30px; text-align: center;">
+        <h3 style="color: #155724; margin-top: 0;">Congratulations!</h3>
+        <p style="color: #155724;">You've completed the JavaScript Arrays Tutorial. Practice these concepts by creating your own programs!</p>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; padding: 20px; border-top: 2px solid #ddd; color: #7f8c8d;">
+        <p>JavaScript Arrays Tutorial for High School Students</p>
+        <p>Keep practicing and happy coding! 🚀</p>
+    </footer>
+
+</body>
+</html>
